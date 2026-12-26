@@ -8598,7 +8598,8 @@ GPURenderPipeline includes GPUPipelineBase;
     ::
         The {{GPURenderPipelineDescriptor}} describing this pipeline.
 
-        All optional fields of {{GPURenderPipelineDescriptor}} are defined.
+        {{GPURenderPipelineDescriptor/fragment}} and {{GPURenderPipelineDescriptor/depthStencil}}
+        may be omitted.
 
     : <dfn>\[[writesDepth]]</dfn>, of type {{boolean}}, readonly
     :: True if the pipeline writes to the depth component of the depth/stencil attachment
@@ -8708,7 +8709,7 @@ dictionary GPURenderPipelineDescriptor
                 1. Set |pipeline|.{{GPURenderPipeline/[[descriptor]]}} to |descriptor|.
                 1. Set |pipeline|.{{GPURenderPipeline/[[writesDepth]]}} to false.
                 1. Set |pipeline|.{{GPURenderPipeline/[[writesStencil]]}} to false.
-                1. Let |depthStencil| be |descriptor|.{{GPURenderPipelineDescriptor/depthStencil}}.
+                1. Let |depthStencil| be |descriptor|.{{GPURenderPipelineDescriptor/depthStencil}} ?? `null`.
                 1. If |depthStencil| is not null:
                     1. If |depthStencil|.{{GPUDepthStencilState/depthWriteEnabled}} is [=map/exist|provided=]:
                         1. Set |pipeline|.{{GPURenderPipeline/[[writesDepth]]}} to |depthStencil|.{{GPUDepthStencilState/depthWriteEnabled}}.
@@ -8857,10 +8858,10 @@ dictionary GPURenderPipelineDescriptor
                     must [=list/exist=] and be non-null.
                 1. |descriptor|.{{GPURenderPipelineDescriptor/fragment}}.{{GPUFragmentState/targets}}[0].{{GPUColorTargetState/format}}
                     must be a {{GPUTextureFormat}} which is [=blendable=] and has an alpha channel.
-            - There must exist at least one attachment, either:
-                - A non-`null` value in
-                    |descriptor|.{{GPURenderPipelineDescriptor/fragment}}.{{GPUFragmentState/targets}}, or
-                - A |descriptor|.{{GPURenderPipelineDescriptor/depthStencil}}.
+            - At least one of the following must be true:
+                - |descriptor|.{{GPURenderPipelineDescriptor/fragment}} is [=map/exist|provided=] and
+                    |descriptor|.{{GPURenderPipelineDescriptor/fragment}}.{{GPUFragmentState/targets}} contains a non-`null` value.
+                - |descriptor|.{{GPURenderPipelineDescriptor/depthStencil}} is [=map/exist|provided=].
             - [$validating inter-stage interfaces$](|device|, |descriptor|) returns `true`.
         </div>
 </div>
@@ -16814,7 +16815,7 @@ This stage produces a <dfn dfn>Fragment</dfn> for each [=RasterizationPoint=]:
 
     **Returns:** [=Fragment=] or `null`.
 
-    1. Let |fragmentDesc| be |descriptor|.{{GPURenderPipelineDescriptor/fragment}}.
+    1. Let |fragmentDesc| be |descriptor|.{{GPURenderPipelineDescriptor/fragment}} ?? `null`.
     1. Let |depthStencilDesc| be |descriptor|.{{GPURenderPipelineDescriptor/depthStencil}}.
     1. Let |fragment| be a new [=Fragment=] object.
     1. Set |fragment|.[=Fragment/destination=] to |rp|.[=RasterizationPoint/destination=].

@@ -12314,7 +12314,7 @@ called the compute pass encoder can no longer be used.
             <div data-timeline=device>
                 [=Device timeline=] steps:
 
-                1. Let |parentEncoder| be |this|.{{GPURenderPassEncoder/[[command_encoder]]}}.
+                1. Let |parentEncoder| be |this|.{{GPUComputePassEncoder/[[command_encoder]]}}.
                 1. If any of the following requirements are unmet,
                     [$generate a validation error$] and return.
 
@@ -12335,8 +12335,8 @@ called the compute pass encoder can no longer be used.
                 1. [=list/Extend=] |parentEncoder|.{{GPUCommandsMixin/[[commands]]}}
                     with |this|.{{GPUCommandsMixin/[[commands]]}}.
                 1. If |this|.{{GPUComputePassEncoder/[[endTimestampWrite]]}} is not `null`:
-                    1. [=list/Extend=] |parentEncoder|.{{GPUCommandsMixin/[[commands]]}}
-                        with |this|.{{GPUComputePassEncoder/[[endTimestampWrite]]}}.
+                    1. [=list/Append=] |this|.{{GPUComputePassEncoder/[[endTimestampWrite]]}}
+                        to |parentEncoder|.{{GPUCommandsMixin/[[commands]]}}.
             </div>
         </div>
 </dl>
@@ -13026,15 +13026,17 @@ called the render pass encoder can no longer be used.
                     </div>
                 1. [=list/Extend=] |parentEncoder|.{{GPUCommandsMixin/[[commands]]}}
                     with |this|.{{GPUCommandsMixin/[[commands]]}}.
+                1. [$Enqueue a command$] on |parentEncoder| which issues the [=Queue timeline=] steps
+                    below when executed.
                 1. If |this|.{{GPURenderPassEncoder/[[endTimestampWrite]]}} is not `null`:
-                    1. [=list/Extend=] |parentEncoder|.{{GPUCommandsMixin/[[commands]]}}
-                        with |this|.{{GPURenderPassEncoder/[[endTimestampWrite]]}}.
-                1. [$Enqueue a render command$] on |this| which issues the subsequent steps on the
-                    [=Queue timeline=] with |renderState| when executed.
+                    1. [=list/Append=] |this|.{{GPURenderPassEncoder/[[endTimestampWrite]]}}
+                        to |parentEncoder|.{{GPUCommandsMixin/[[commands]]}}.
             </div>
             <div data-timeline=queue>
                 [=Queue timeline=] steps:
 
+                1. Let |commandBuffer| be the currently executing {{GPUCommandBuffer}}.
+                1. Let |renderState| be |commandBuffer|.{{GPUCommandBuffer/[[renderState]]}}.
                 1. For each non-`null` |colorAttachment| in |renderState|.{{RenderState/[[colorAttachments]]}}:
                     1. Let |colorView| be |colorAttachment|.{{GPURenderPassColorAttachment/view}}.
                     1. If |colorView|.{{GPUTextureView/[[descriptor]]}}.{{GPUTextureViewDescriptor/dimension}} is:
@@ -13105,7 +13107,7 @@ called the render pass encoder can no longer be used.
                                 |depthStencilView| to zero.
                         </dl>
 
-                1. Let |renderState| be `null`.
+                1. Set |commandBuffer|.{{GPUCommandBuffer/[[renderState]]}} to `null`.
 
                 Note: Discarded attachments behave as if they are cleared to zero, but implementations are not required
                 to perform a clear at the end of the render pass. See the note on {{GPUStoreOp/"discard"}} for

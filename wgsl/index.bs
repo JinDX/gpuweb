@@ -11503,7 +11503,8 @@ is determined from the size of the corresponding {{GPUBindGroupEntry/resource}}:
     for the |bufferBinding| bound to the pipeline binding address corresponding to the storage buffer variable.
 * Then <dfn noexport>NRuntime</dfn>, i.e.
     the number of elements in the runtime-sized array,
-    is the largest integer such that [=SizeOf=](|T|) &le; |EBS|.
+    is the largest integer |n| such that
+    *array_offset* + |n| &times; *array_stride* &le; |EBS|, using the offset and stride defined below.
 
 </blockquote>
 

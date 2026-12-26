@@ -11557,9 +11557,6 @@ the corresponding effective buffer binding size.
     <tr><th style="width:15%">Effective buffer binding size<th>NRuntime for `weights` variable<td>Calculation
   </thead>
   <tr><td>1024<td>256<td>[=truncate=]( 1024 &divide; 4 )
-  <tr><td>1025<td>256<td>[=truncate=]( 1025 &divide; 4 )
-  <tr><td>1026<td>256<td>[=truncate=]( 1026 &divide; 4 )
-  <tr><td>1027<td>256<td>[=truncate=]( 1027 &divide; 4 )
   <tr><td>1028<td>257<td>[=truncate=]( 1028 &divide; 4 )
 </table>
 </div>
@@ -11599,8 +11596,8 @@ The following table shows examples of [=NRuntime=] for the `point` member of the
     <tr><th style="width:15%">Effective buffer binding size<th>NRuntime for `point` member of `lights` variable<td>Calculation
   </thead>
   <tr><td>1024<td>31<td>[=truncate=]( ( 1024 - 16 ) &divide; 32 )
-  <tr><td>1025<td>31<td>[=truncate=]( ( 1025 - 16 ) &divide; 32 )
-  <tr><td>1039<td>31<td>[=truncate=]( ( 1039 - 16 ) &divide; 32 )
+  <tr><td>1028<td>31<td>[=truncate=]( ( 1028 - 16 ) &divide; 32 )
+  <tr><td>1036<td>31<td>[=truncate=]( ( 1036 - 16 ) &divide; 32 )
   <tr><td>1040<td>32<td>[=truncate=]( ( 1040 - 16 ) &divide; 32 )
 </table>
 </div>

@@ -16951,10 +16951,13 @@ range (regardless of whether the fragment shader stage writes the `frag_depth` b
 
     1. If |fragment|.[=Fragment/depthPassed=] is `false` or |fragment|.[=Fragment/stencilPassed=] is `false`, return.
 
-    1. Let |targets| be |pipeline|.{{GPURenderPipeline/[[descriptor]]}}.{{GPURenderPipelineDescriptor/fragment}}.{{GPUFragmentState/targets}}.
-    1. For each |attachment| of |state|.{{RenderState/[[colorAttachments]]}}:
-        1. Let |color| be the value from |fragment|.[=Fragment/colors=] that corresponds with |attachment|.
+    1. Let |descriptor| be |pipeline|.{{GPURenderPipeline/[[descriptor]]}}.
+    1. If |descriptor|.{{GPURenderPipelineDescriptor/fragment}} is not [=map/exist|provided=], return.
+    1. Let |targets| be |descriptor|.{{GPURenderPipelineDescriptor/fragment}}.{{GPUFragmentState/targets}}.
+    1. For each non-`null` |attachment| in |state|.{{RenderState/[[colorAttachments]]}}:
         1. Let |targetDesc| be the |targets| entry that corresponds with |attachment|.
+        1. If |targetDesc|.{{GPUColorTargetState/writeMask}} is 0, continue.
+        1. Let |color| be the value from |fragment|.[=Fragment/colors=] that corresponds with |attachment|.
 
         1. If |targetDesc|.{{GPUColorTargetState/blend}} is [=map/exist|provided=]:
             1. Let |colorBlend| be |targetDesc|.{{GPUColorTargetState/blend}}.{{GPUBlendState/color}}.
@@ -16966,7 +16969,8 @@ range (regardless of whether the fragment shader stage writes the `frag_depth` b
                 |alphaBlend|.{{GPUBlendComponent/operation}} with the values described by
                 |alphaBlend|.{{GPUBlendComponent/srcFactor}} and |alphaBlend|.{{GPUBlendComponent/dstFactor}}.
 
-        1. Set the value of |attachment| at |fragment|.[=Fragment/destination=] to |color|.
+        1. For each channel of |attachment| enabled by |targetDesc|.{{GPUColorTargetState/writeMask}}:
+            1. Set that channel of |attachment| at |fragment|.[=Fragment/destination=] to the corresponding channel of |color|.
 </div>
 
 ### No Color Output ### {#no-color-output}

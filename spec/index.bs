@@ -9300,7 +9300,7 @@ dictionary GPUFragmentState
 
     1. Let |formats| be an empty [=list=]&lt;{{GPUTextureFormat}}?&gt;
     1. For each |target| in |targets|:
-        1. If |target| is `undefined`, continue.
+        1. If |target| is `null`, continue.
         1. [=list/Append=] |target|.{{GPUColorTargetState/format}} to |formats|.
     1. [$Calculating color attachment bytes per sample$](|formats|) must be &le; |device|.{{device/[[limits]]}}.{{supported limits/maxColorAttachmentBytesPerSample}}.
 </div>
@@ -12577,7 +12577,7 @@ dictionary GPURenderPassDescriptor
 
     1. Let |formats| be an empty [=list=]&lt;{{GPUTextureFormat}}?&gt;
     1. For each |colorAttachment| in |colorAttachments|:
-        1. If |colorAttachment| is `undefined`, continue.
+        1. If |colorAttachment| is `null`, continue.
         1. [=list/Append=] |colorAttachment|.{{GPURenderPassColorAttachment/view}}.{{GPUTextureView/[[descriptor]]}}.{{GPUTextureViewDescriptor/format}} to |formats|.
     1. [$Calculating color attachment bytes per sample$](|formats|) must be &le; |device|.{{device/[[limits]]}}.{{supported limits/maxColorAttachmentBytesPerSample}}.
 </div>

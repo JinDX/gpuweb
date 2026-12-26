@@ -8924,7 +8924,7 @@ dictionary GPURenderPipelineDescriptor
         1. Return `false` if any of the following requirements are unmet:
             - For each user-defined input of |descriptor|.{{GPURenderPipelineDescriptor/fragment}} there
                 must be a user-defined output of |descriptor|.{{GPURenderPipelineDescriptor/vertex}} that
-                [=location=], type, and [=interpolation=] of the input.
+                matches the [=location=], type, and [=interpolation=] of the input.
 
                 Note: Vertex-only pipelines **can** have user-defined outputs in the vertex stage;
                 their values will be discarded.

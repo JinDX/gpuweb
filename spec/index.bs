@@ -13466,8 +13466,10 @@ It must only be included by interfaces which also include those mixins.
                             - If |buffers|[|slot|] is `null`, [=iteration/continue=].
                             - Let |bufferSize| be |this|.{{GPURenderCommandsMixin/[[vertex_buffer_sizes]]}}[|slot|].
                             - Let |stride| be |buffers|[|slot|].{{GPUVertexBufferLayout/arrayStride}}.
-                            - Let |lastStride| be max(|attribute|.{{GPUVertexAttribute/offset}} &plus; [$GPUVertexFormat/byteSize$](|attribute|.{{GPUVertexAttribute/format}}))
-                                for each |attribute| in |buffers|[|slot|].{{GPUVertexBufferLayout/attributes}}.
+                            - Let |attributes| be |buffers|[|slot|].{{GPUVertexBufferLayout/attributes}}.
+                            - Let |lastStride| be the maximum value of
+                                (|attribute|.{{GPUVertexAttribute/offset}} &plus; [$GPUVertexFormat/byteSize$](|attribute|.{{GPUVertexAttribute/format}}))
+                                over each |attribute| in |attributes|, or 0 if |attributes| is [=list/empty=].
                             - Let |strideCount| be |firstInstance| &plus; |instanceCount|.
                             - If |buffers|[|slot|].{{GPUVertexBufferLayout/stepMode}} is {{GPUVertexStepMode/"instance"}} and |strideCount| &ne; `0`:
                                 - Ensure (|strideCount| &minus; `1`) &times; |stride| &plus; |lastStride| &le; |bufferSize|.
@@ -13677,9 +13679,9 @@ It must only be included by interfaces which also include those mixins.
                     |encoder|.{{GPURenderCommandsMixin/[[vertex_buffers]]}} must [=map/contain=] |slot|.
             - Validate {{supported limits/maxBindGroupsPlusVertexBuffers}}:
                 1. Let |bindGroupSpaceUsed| be
-                    (the maximum key in |encoder|.{{GPUBindingCommandsMixin/[[bind_groups]]}}) + 1.
+                    (the maximum key in |encoder|.{{GPUBindingCommandsMixin/[[bind_groups]]}}) + 1, or 0 if the map is empty.
                 1. Let |vertexBufferSpaceUsed| be
-                    (the maximum key in |encoder|.{{GPURenderCommandsMixin/[[vertex_buffers]]}}) + 1.
+                    (the maximum key in |encoder|.{{GPURenderCommandsMixin/[[vertex_buffers]]}}) + 1, or 0 if the map is empty.
                 1. |bindGroupSpaceUsed| + |vertexBufferSpaceUsed| must be &le;
                     |encoder|.{{GPUObjectBase/[[device]]}}.{{device/[[limits]]}}.{{supported limits/maxBindGroupsPlusVertexBuffers}}.
         </div>

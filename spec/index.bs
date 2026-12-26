@@ -10755,7 +10755,7 @@ dictionary GPUCommandEncoderDescriptor
                         </div>
                 1. Set |pass|.{{GPURenderCommandsMixin/[[drawCount]]}} to 0.
                 1. Set |pass|.{{GPURenderPassEncoder/[[maxDrawCount]]}} to |descriptor|.{{GPURenderPassDescriptor/maxDrawCount}}.
-                1. Set |pass|.{{GPURenderPassEncoder/[[maxDrawCount]]}} to |descriptor|.{{GPURenderPassDescriptor/maxDrawCount}}.
+                1. Set |pass|.{{GPURenderPassEncoder/[[occlusion_query_active]]}} to `false`.
 
                 1. [$Enqueue a command$] on |this| which issues the subsequent steps on the
                     [=Queue timeline=] when executed.

@@ -11387,7 +11387,7 @@ command encoder can no longer be used.
                 1. Set |this|.{{GPUCommandsMixin/[[state]]}} to "[=encoder state/ended=]".
                 1. If |validationSucceeded| is `false`, then:
                     1. [$Generate a validation error$].
-                    1. Return an [$invalidated$] {{GPUCommandBuffer}}.
+                    1. [$Invalidate$] |commandBuffer| and return.
                 1. Set |commandBuffer|.{{GPUCommandBuffer/[[command_list]]}} to
                     |this|.{{GPUCommandsMixin/[[commands]]}}.
                 1. Set |commandBuffer|.{{GPUCommandBuffer/[[used_bind_groups]]}} to
@@ -14028,7 +14028,7 @@ attachments used by this encoder.
 
                 1. For each |bundle| in |bundles|:
                     1. Increment |this|.{{GPURenderCommandsMixin/[[drawCount]]}} by |bundle|.{{GPURenderBundle/[[drawCount]]}}.
-                    1. [$usage scope/Merge$] |bundle|.{{GPURenderCommandsMixin/[[usage scope]]}} into
+                    1. [$usage scope/Merge$] |bundle|.{{GPURenderBundle/[[usage scope]]}} into
                         |this|.{{GPURenderCommandsMixin/[[usage scope]]}}.
                     1. [=set/Extend=] |this|.{{GPUCommandsMixin/[[used_bind_groups]]}} with |bundle|.{{GPURenderBundle/[[used_bind_groups]]}}
                     1. [$Enqueue a render command$] on |this| which issues the following steps on the
@@ -14258,7 +14258,13 @@ dictionary GPURenderBundleEncoderDescriptor
                 1. Set |this|.{{GPUCommandsMixin/[[state]]}} to "[=encoder state/ended=]".
                 1. If |validationSucceeded| is `false`, then:
                     1. [$Generate a validation error$].
-                    1. Return an [$invalidated$] {{GPURenderBundle}}.
+                    1. [$Invalidate$] |renderBundle| and return.
+                1. Set |renderBundle|.{{GPURenderBundle/[[layout]]}} to
+                    |this|.{{GPURenderCommandsMixin/[[layout]]}}.
+                1. Set |renderBundle|.{{GPURenderBundle/[[depthReadOnly]]}} to
+                    |this|.{{GPURenderCommandsMixin/[[depthReadOnly]]}}.
+                1. Set |renderBundle|.{{GPURenderBundle/[[stencilReadOnly]]}} to
+                    |this|.{{GPURenderCommandsMixin/[[stencilReadOnly]]}}.
                 1. Set |renderBundle|.{{GPURenderBundle/[[command_list]]}} to
                     |this|.{{GPUCommandsMixin/[[commands]]}}.
                 1. Set |renderBundle|.{{GPURenderBundle/[[used_bind_groups]]}} to

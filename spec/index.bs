@@ -9739,13 +9739,15 @@ operations are performed:
 
     : <dfn>depthFailOp</dfn>
     ::
-        The {{GPUStencilOperation}} performed if the fragment depth comparison described by
+        The {{GPUStencilOperation}} performed if the fragment stencil comparison test described by
+        {{GPUStencilFaceState/compare}} passes and the fragment depth comparison described by
         {{GPUDepthStencilState/depthCompare}} fails.
 
     : <dfn>passOp</dfn>
     ::
         The {{GPUStencilOperation}} performed if the fragment stencil comparison test described by
-        {{GPUStencilFaceState/compare}} passes.
+        {{GPUStencilFaceState/compare}} and the fragment depth comparison described by
+        {{GPUDepthStencilState/depthCompare}} both pass.
 </dl>
 
 <script type=idl>

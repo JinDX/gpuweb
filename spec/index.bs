@@ -10685,7 +10685,7 @@ dictionary GPUCommandEncoderDescriptor
                 1. For each non-`null` |colorAttachment| in |descriptor|.{{GPURenderPassDescriptor/colorAttachments}}:
                     1. If |colorAttachment|.{{GPURenderPassColorAttachment/clearValue}} is [=map/exists|provided=]:
                         1. [=?=] [$validate GPUColor shape$](|colorAttachment|.{{GPURenderPassColorAttachment/clearValue}}).
-                1. Let |pass| be a new {{GPURenderPassEncoder}} object.
+                1. Let |pass| be [=!=] [$create a new WebGPU object$](|this|, {{GPURenderPassEncoder}}, |descriptor|).
                 1. Issue the |initialization steps| on the [=Device timeline=] of |this|.
                 1. Return |pass|.
             </div>
@@ -10867,7 +10867,7 @@ dictionary GPUCommandEncoderDescriptor
 
                 [=Content timeline=] steps:
 
-                1. Let |pass| be a new {{GPUComputePassEncoder}} object.
+                1. Let |pass| be [=!=] [$create a new WebGPU object$](|this|, {{GPUComputePassEncoder}}, |descriptor|).
                 1. Issue the |initialization steps| on the [=Device timeline=] of |this|.
                 1. Return |pass|.
             </div>
@@ -11369,7 +11369,7 @@ command encoder can no longer be used.
 
                 [=Content timeline=] steps:
 
-                1. Let |commandBuffer| be a new {{GPUCommandBuffer}}.
+                1. Let |commandBuffer| be [=!=] [$create a new WebGPU object$](|this|, {{GPUCommandBuffer}}, |descriptor|).
                 1. Issue the |finish steps| on the [=Device timeline=] of
                             |this|.{{GPUObjectBase/[[device]]}}.
                 1. Return |commandBuffer|.
@@ -14239,7 +14239,7 @@ dictionary GPURenderBundleEncoderDescriptor
 
                 [=Content timeline=] steps:
 
-                1. Let |renderBundle| be a new {{GPURenderBundle}}.
+                1. Let |renderBundle| be [=!=] [$create a new WebGPU object$](|this|, {{GPURenderBundle}}, |descriptor|).
                 1. Issue the |finish steps| on the [=Device timeline=] of
                     |this|.{{GPUObjectBase/[[device]]}}.
                 1. Return |renderBundle|.

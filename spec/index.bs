@@ -10701,7 +10701,7 @@ dictionary GPUCommandEncoderDescriptor
                 1. For each non-`null` |colorAttachment| in |descriptor|.{{GPURenderPassDescriptor/colorAttachments}}:
                     1. Add [|colorAttachment|.{{GPURenderPassColorAttachment/view}},
                         |colorAttachment|.{{GPURenderPassColorAttachment/depthSlice}} ?? `null`] to |attachmentRegions|.
-                    1. If |colorAttachment|.{{GPURenderPassColorAttachment/resolveTarget}} is not `null`:
+                    1. If |colorAttachment|.{{GPURenderPassColorAttachment/resolveTarget}} is [=map/exist|provided=]:
                         1. Add [|colorAttachment|.{{GPURenderPassColorAttachment/resolveTarget}},
                             `undefined`] to |attachmentRegions|.
                 1. If any of the following requirements are unmet, [$invalidate$] |pass| and return.
@@ -10714,7 +10714,7 @@ dictionary GPUCommandEncoderDescriptor
                 1. [$usage scope/Add$] each [=texture subresource=] in |attachmentRegions|
                     to |pass|.{{GPURenderCommandsMixin/[[usage scope]]}}
                     with usage [=internal usage/attachment=].
-                1. Let |depthStencilAttachment| be |descriptor|.{{GPURenderPassDescriptor/depthStencilAttachment}}.
+                1. Let |depthStencilAttachment| be |descriptor|.{{GPURenderPassDescriptor/depthStencilAttachment}} ?? `null`.
                 1. If |depthStencilAttachment| is not `null`:
                     1. Let |depthStencilView| be |depthStencilAttachment|.{{GPURenderPassDepthStencilAttachment/view}}.
                     1. [$usage scope/Add$] the [=aspect/depth=] [=subresource=] of |depthStencilView|, if any,
@@ -10769,7 +10769,7 @@ dictionary GPUCommandEncoderDescriptor
                 1. Set {{GPUCommandBuffer/[[renderState]]}}.{{RenderState/[[colorAttachments]]}} to
                     |descriptor|.{{GPURenderPassDescriptor/colorAttachments}}.
                 1. Set {{GPUCommandBuffer/[[renderState]]}}.{{RenderState/[[depthStencilAttachment]]}} to
-                    |descriptor|.{{GPURenderPassDescriptor/depthStencilAttachment}}.
+                    |depthStencilAttachment|.
 
                 1. For each non-`null` |colorAttachment| in |descriptor|.{{GPURenderPassDescriptor/colorAttachments}}:
                     1. Let |colorView| be |colorAttachment|.{{GPURenderPassColorAttachment/view}}.
@@ -12948,7 +12948,7 @@ dictionary GPURenderPassLayout
 
             Otherwise:
             1. Append `null` to |layout|.{{GPURenderPassLayout/colorFormats}}.
-    1. Let |depthStencilAttachment| be |descriptor|.{{GPURenderPassDescriptor/depthStencilAttachment}}.
+    1. Let |depthStencilAttachment| be |descriptor|.{{GPURenderPassDescriptor/depthStencilAttachment}} ?? `null`.
     1. If |depthStencilAttachment| is not `null`:
         1. Let |view| be |depthStencilAttachment|.{{GPURenderPassDepthStencilAttachment/view}}.
         1. Set |layout|.{{GPURenderPassLayout/sampleCount}} to |view|.{{GPUTextureView/[[texture]]}}.{{GPUTexture/sampleCount}}.
@@ -13049,7 +13049,7 @@ called the render pass encoder can no longer be used.
                                 Let |colorSubregion| be |colorView|.
                         </dl>
 
-                    1. If |colorAttachment|.{{GPURenderPassColorAttachment/resolveTarget}} is not `null`:
+                    1. If |colorAttachment|.{{GPURenderPassColorAttachment/resolveTarget}} is [=map/exist|provided=]:
                         1. Resolve the multiple samples of every [=texel block|texel=] of |colorSubregion| to a single
                             sample and copy to |colorAttachment|.{{GPURenderPassColorAttachment/resolveTarget}}.
 
@@ -16891,7 +16891,7 @@ This stage produces a <dfn dfn>Fragment</dfn> for each [=RasterizationPoint=]:
 
     **Returns:** `true` if the comparison passes, or `false` otherwise
 
-    - If |attachment| is `undefined` or does not have |aspect|, return `true`.
+    - If |attachment| is `null` or does not have |aspect|, return `true`.
     - If |compareFunc| is `undefined` or {{GPUCompareFunction/"always"}}, return `true`.
     - Let |attachmentValue| be the value of |aspect| of |attachment| at |destination|.
     - Return `true` if comparing |value| with |attachmentValue| using |compareFunc| succeeds, and `false` otherwise.

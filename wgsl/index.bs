@@ -16258,7 +16258,7 @@ fn num_point_lights() -> u32 {
   <tr>
     <td>Description
     <td>Returns the inverse hyperbolic sine (sinh<sup>-1</sup>) of `y`, as a [=hyperbolic angle=].<br>
-    That is, approximates `a` such that `sinh`(`y`) = `a`.
+    That is, approximates `a` such that `sinh`(`a`) = `y`.
 
     [=Component-wise=] when `T` is a vector.
 

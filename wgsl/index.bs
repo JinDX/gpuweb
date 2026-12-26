@@ -18846,7 +18846,7 @@ The [=logical texel address=] is invalid if:
     for the corresponding element, or
 * `array_index` is outside the range `[0, textureNumLayers(t))`, or
 * `level` is outside the range `[0, textureNumLevels(t))`, or
-* `sample_index` is outside the range `[0, textureNumSamples(s))`
+* `sample_index` is outside the range `[0, textureNumSamples(t))`
 
 If the logical texel address is invalid, the built-in function returns one of:
 * The data for some texel within bounds of the texture.

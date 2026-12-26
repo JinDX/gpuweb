@@ -6748,17 +6748,15 @@ following members:
 
                     <div class=validusage>
                         - |descriptor|.{{GPUBindGroupDescriptor/layout}} is [$valid to use with$] |this|.
-                        - The number of {{GPUBindGroupLayoutDescriptor/entries}} of
-                            |descriptor|.{{GPUBindGroupDescriptor/layout}} is exactly equal to
-                            the number of |descriptor|.{{GPUBindGroupDescriptor/entries}}.
+                        - Let |entryMap| be |descriptor|.{{GPUBindGroupDescriptor/layout}}.{{GPUBindGroupLayout/[[entryMap]]}}.
+                        - |entryMap|.[=map/size=] must equal |descriptor|.{{GPUBindGroupDescriptor/entries}}.[=list/size=].
+                        - The {{GPUBindGroupEntry/binding}} of each entry in |descriptor|.{{GPUBindGroupDescriptor/entries}} must be unique.
 
                         For each {{GPUBindGroupEntry}} |bindingDescriptor| in
                             |descriptor|.{{GPUBindGroupDescriptor/entries}}:
                             - Let |resource| be |bindingDescriptor|.{{GPUBindGroupEntry/resource}}.
-                            - There is exactly one {{GPUBindGroupLayoutEntry}} |layoutBinding|
-                                in |descriptor|.{{GPUBindGroupDescriptor/layout}}.{{GPUBindGroupLayoutDescriptor/entries}}
-                                such that |layoutBinding|.{{GPUBindGroupLayoutEntry/binding}} equals to
-                                |bindingDescriptor|.{{GPUBindGroupEntry/binding}}.
+                            - |entryMap| must [=map/contain=] |bindingDescriptor|.{{GPUBindGroupEntry/binding}}.
+                            - Let |layoutBinding| be |entryMap|[|bindingDescriptor|.{{GPUBindGroupEntry/binding}}].
 
                             - If the defined [=binding member=] for |layoutBinding| is:
 
@@ -6908,8 +6906,12 @@ following members:
 
                 1. For each {{GPUBindGroupEntry}} |bindingDescriptor| in
                     |descriptor|.{{GPUBindGroupDescriptor/entries}}:
+                    1. Let |resource| be |bindingDescriptor|.{{GPUBindGroupEntry/resource}}.
+                    1. Let |layoutBinding| be
+                        |bindGroup|.{{GPUBindGroup/[[layout]]}}.{{GPUBindGroupLayout/[[entryMap]]}}[|bindingDescriptor|.{{GPUBindGroupEntry/binding}}].
                     1. Let |internalUsage| be the [=binding usage=] for |layoutBinding|.
-                    1. Each [=subresource=] seen by |resource| is added to {{GPUBindGroup/[[usedResources]]}} as |internalUsage|.
+                    1. For each [=subresource=] seen by |resource|, [$usage scope/Add$] it to
+                        |bindGroup|.{{GPUBindGroup/[[usedResources]]}} with usage |internalUsage|.
                     1. Let |bindingDescriptor|.{{GPUBindGroupEntry/[[prevalidatedSize]]}} be `false` if the defined
                         [=binding member=] for |layoutBinding| is {{GPUBindGroupLayoutEntry/buffer}}
                         and |layoutBinding|.{{GPUBindGroupLayoutEntry/buffer}}.{{GPUBufferBindingLayout/minBindingSize}}

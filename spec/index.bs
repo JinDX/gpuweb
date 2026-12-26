@@ -12157,30 +12157,30 @@ dictionary GPUComputePassDescriptor
                 [=Device timeline=] steps:
 
                 1. [$Validate the encoder state$] of |this|. If it returns false, return.
+                1. Let |pipeline| be |this|.{{GPUComputePassEncoder/[[pipeline]]}}.
+                1. If |pipeline| is `null` or [$Validate encoder bind groups$](|this|, |pipeline|)
+                    is `false`, [$invalidate$] |this| and return.
                 1. Let |usageScope| be an empty [=usage scope=].
-                1. For each |bindGroup| in |this|.{{GPUBindingCommandsMixin/[[bind_groups]]}},
-                    [$usage scope/merge$] |bindGroup|.{{GPUBindGroup/[[usedResources]]}}
-                    into |this|.{{GPURenderCommandsMixin/[[usage scope]]}}
+                1. For each pair of ({{GPUIndex32}} |index|, {{GPUBindGroupLayout}} |bindGroupLayout|) in
+                    |pipeline|.{{GPUPipelineBase/[[layout]]}}.{{GPUPipelineLayout/[[bindGroupLayouts]]}}:
+                    1. If |bindGroupLayout| is `null`, [=iteration/continue=].
+                    1. Let |bindGroup| be |this|.{{GPUBindingCommandsMixin/[[bind_groups]]}}[|index|].
+                    1. [$usage scope/Merge$] |bindGroup|.{{GPUBindGroup/[[usedResources]]}} into |usageScope|.
                 1. If any of the following conditions are unsatisfied, [$invalidate$] |this| and return.
 
                     <div class=validusage>
                         - |usageScope| must satisfy [=usage scope validation=].
-                        - [$Validate encoder bind groups$](|this|, |this|.{{GPUComputePassEncoder/[[pipeline]]}})
-                            is `true`.
-                        - [$Validate immediate data$](|this|, |this|.{{GPUComputePassEncoder/[[pipeline]]}})
-                            is `true`.
+                        - [$Validate immediate data$](|this|, |pipeline|) is `true`.
                         - all of |workgroupCountX|, |workgroupCountY| and |workgroupCountZ| are &le;
                             |this|.device.limits.{{supported limits/maxComputeWorkgroupsPerDimension}}.
-                        - let |workgroupSize| be the computed workgroup size for
-                            |bindingState|.{{GPUComputePassEncoder/[[pipeline]]}}.
-                        - the entry point uses the [=builtin/workgroup_index=]
-                            built-in value and |workgroupCountX| &times; |workgroupCountY|
-                            &times; |workgroupCountZ|
-                            is out of range of an unsigned 32-bit integer.
-                        - the entry point uses the [=builtin/global_invocation_index=]
-                            built-in value and |workgroupCountX| &times; |workgroupCountY|
-                            &times; |workgroupCountZ| &times; |workgroupSize|
-                            is out of range of an unsigned 32-bit integer.
+                        - Let |invocationsPerWorkgroup| be the product of the computed `workgroup_size`
+                            dimensions for the entry point of |this|.{{GPUComputePassEncoder/[[pipeline]]}}.
+                        - If the entry point uses the [=builtin/workgroup_index=] built-in value,
+                            |workgroupCountX| &times; |workgroupCountY| &times; |workgroupCountZ|
+                            must be in range of an unsigned 32-bit integer.
+                        - If the entry point uses the [=builtin/global_invocation_index=] built-in value,
+                            |workgroupCountX| &times; |workgroupCountY| &times; |workgroupCountZ|
+                            &times; |invocationsPerWorkgroup| must be in range of an unsigned 32-bit integer.
                     </div>
 
                 1. Let |bindingState| be a snapshot of |this|'s current state.
@@ -12236,20 +12236,22 @@ dictionary GPUComputePassDescriptor
                 [=Device timeline=] steps:
 
                 1. [$Validate the encoder state$] of |this|. If it returns false, return.
+                1. Let |pipeline| be |this|.{{GPUComputePassEncoder/[[pipeline]]}}.
+                1. If |pipeline| is `null` or [$Validate encoder bind groups$](|this|, |pipeline|)
+                    is `false`, [$invalidate$] |this| and return.
                 1. Let |usageScope| be an empty [=usage scope=].
-                1. For each |bindGroup| in |this|.{{GPUBindingCommandsMixin/[[bind_groups]]}},
-                    [$usage scope/merge$] |bindGroup|.{{GPUBindGroup/[[usedResources]]}}
-                    into |this|.{{GPURenderCommandsMixin/[[usage scope]]}}
+                1. For each pair of ({{GPUIndex32}} |index|, {{GPUBindGroupLayout}} |bindGroupLayout|) in
+                    |pipeline|.{{GPUPipelineBase/[[layout]]}}.{{GPUPipelineLayout/[[bindGroupLayouts]]}}:
+                    1. If |bindGroupLayout| is `null`, [=iteration/continue=].
+                    1. Let |bindGroup| be |this|.{{GPUBindingCommandsMixin/[[bind_groups]]}}[|index|].
+                    1. [$usage scope/Merge$] |bindGroup|.{{GPUBindGroup/[[usedResources]]}} into |usageScope|.
                 1. [$usage scope/Add$] |indirectBuffer| to |usageScope|
                     with usage [=internal usage/input=].
                 1. If any of the following conditions are unsatisfied, [$invalidate$] |this| and return.
 
                     <div class=validusage>
                         - |usageScope| must satisfy [=usage scope validation=].
-                        - [$Validate encoder bind groups$](|this|, |this|.{{GPUComputePassEncoder/[[pipeline]]}})
-                            is `true`.
-                        - [$Validate immediate data$](|this|, |this|.{{GPUComputePassEncoder/[[pipeline]]}})
-                            is `true`.
+                        - [$Validate immediate data$](|this|, |pipeline|) is `true`.
                         - |indirectBuffer| is [$valid to use with$] |this|.
                         - |indirectBuffer|.{{GPUBuffer/usage}} contains {{GPUBufferUsage/INDIRECT}}.
                         - |indirectOffset| + sizeof([=indirect dispatch parameters=]) &le;
@@ -12269,8 +12271,8 @@ dictionary GPUComputePassDescriptor
                     (|indirectOffset| + 4) bytes.
                 1. Let |workgroupCountZ| be an unsigned 32-bit integer read from |indirectBuffer| at
                     (|indirectOffset| + 8) bytes.
-                1. Let |workgroupSize| be the computed workgroup size for
-                    |bindingState|.{{GPUComputePassEncoder/[[pipeline]]}}
+                1. Let |invocationsPerWorkgroup| be the product of the computed `workgroup_size`
+                    dimensions for the entry point of |bindingState|.{{GPUComputePassEncoder/[[pipeline]]}}.
                 1. If |workgroupCountX|, |workgroupCountY|, or |workgroupCountZ| is greater than
                     |this|.device.limits.{{supported limits/maxComputeWorkgroupsPerDimension}},
                     return.
@@ -12280,7 +12282,7 @@ dictionary GPUComputePassDescriptor
                     32-bit integer return.
                 1. If the entry point uses the [=builtin/global_invocation_index=]
                     built-in value and |workgroupCountX| &times; |workgroupCountY| &times;
-                    |workgroupCountZ| &times; |workgroupSize| is out of range of an unsigned
+                    |workgroupCountZ| &times; |invocationsPerWorkgroup| is out of range of an unsigned
                     32-bit integer return.
                 1. Execute a grid of workgroups with dimensions [|workgroupCountX|, |workgroupCountY|,
                     |workgroupCountZ|] with |bindingState|.{{GPUComputePassEncoder/[[pipeline]]}} using

@@ -16831,6 +16831,8 @@ This stage produces a <dfn dfn>Fragment</dfn> for each [=RasterizationPoint=]:
     1. Set |fragment|.[=Fragment/stencilPassed=] to the result of [$compare fragment$](|fragment|.[=Fragment/destination=],
         |state|.{{RenderState/[[stencilReference]]}}, "[=aspect/stencil=]", |state|.{{RenderState/[[depthStencilAttachment]]}},
         |stencilState|?.{{GPUStencilFaceState/compare}}).
+        If a comparison is performed, apply a bitwise AND with |depthStencilDesc|.{{GPUDepthStencilState/stencilReadMask}}
+        to each operand before comparing them.
     1. If |fragmentDesc| is not `null`:
         1. If |fragment|.[=Fragment/depthPassed=] is `false`, the `frag_depth` [=builtin=] is not produced by the
             shader entry point, and the shader entry point does not write to any [=internal usage/storage=] bindings,
@@ -16933,8 +16935,11 @@ outputs the fragment color, depth and stencil data to be written into the render
 
             Otherwise:
             - Let |stencilOp| be |stencilState|.{{GPUStencilFaceState/passOp}}.
-        1. Update the value of the stencil aspect of |state|.{{RenderState/[[depthStencilAttachment]]}} at
-            |fragment|.[=Fragment/destination=] by performing the operation described by |stencilOp|.
+        1. Let |stencilValue| be the value of the stencil aspect of |state|.{{RenderState/[[depthStencilAttachment]]}} at
+            |fragment|.[=Fragment/destination=].
+        1. Let |result| be the result of performing the operation described by |stencilOp| on |stencilValue|.
+        1. Update only the bits of the stencil aspect at that destination selected by
+            |depthStencilDesc|.{{GPUDepthStencilState/stencilWriteMask}}, using the corresponding bits of |result|.
 </div>
 
 The depth input to this stage, if any, is clamped to the current {{RenderState/[[viewport]]}} depth

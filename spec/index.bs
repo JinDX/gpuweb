@@ -16123,12 +16123,12 @@ The main compute algorithm:
     1. Let |computeStage| be |descriptor|.{{GPUComputePipelineDescriptor/compute}}.
     1. Let |workgroupSize| be the computed workgroup size for |computeStage|.{{GPUProgrammableStage/entryPoint}} after
         applying |computeStage|.{{GPUProgrammableStage/constants}} to |computeStage|.{{GPUProgrammableStage/module}}.
-    1. For |workgroupX| in range <code>[0, |dispatchCall|.`workgroupCountX`]</code>:
-        1. For |workgroupY| in range <code>[0, |dispatchCall|.`workgroupCountY`]</code>:
-            1. For |workgroupZ| in range <code>[0, |dispatchCall|.`workgroupCountZ`]</code>:
-                1. For |localX| in range <code>[0, |workgroupSize|.`x`]</code>:
-                    1. For |localY| in range <code>[0, |workgroupSize|.`y`]</code>:
-                        1. For |localZ| in range <code>[0, |workgroupSize|.`y`]</code>:
+    1. For |workgroupX| in range <code>[0, |dispatchCall|.`workgroupCountX`)</code>:
+        1. For |workgroupY| in range <code>[0, |dispatchCall|.`workgroupCountY`)</code>:
+            1. For |workgroupZ| in range <code>[0, |dispatchCall|.`workgroupCountZ`)</code>:
+                1. For |localX| in range <code>[0, |workgroupSize|.`x`)</code>:
+                    1. For |localY| in range <code>[0, |workgroupSize|.`y`)</code>:
+                        1. For |localZ| in range <code>[0, |workgroupSize|.`z`)</code>:
                             1. Let |invocation| be <code>{ |computeStage|, |workgroupX|, |workgroupY|, |workgroupZ|, |localX|, |localY|, |localZ| }</code>
                             1. [=list/Append=] |invocation| to |computeInvocations|.
 

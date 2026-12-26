@@ -16686,15 +16686,15 @@ Their sum is always constant:
 
 These coordinates uniquely specify any point |p| within the polygon (or on its boundary) as:
 
-|p| = &sum; (|b|<sub>|i|</sub> &times; |p|<sub>|i|</sub>)
+|p| = &sum; (|b|<sub>|i|</sub> &times; |v|<sub>|i|</sub>)
 
 For a polygon with 3 vertices - a triangle,
 barycentric coordinates of any point |p| can be computed as follows:
 
 |A|<sub>polygon</sub> = A(|v|<sub>|1|</sub>, |v|<sub>|2|</sub>, |v|<sub>|3|</sub>)
-|b|<sub>|1|</sub> = A(|p|, |b|<sub>|2|</sub>, |b|<sub>|3|</sub>) &divide; |A|<sub>polygon</sub>
-|b|<sub>|2|</sub> = A(|b|<sub>|1|</sub>, |p|, |b|<sub>|3|</sub>) &divide; |A|<sub>polygon</sub>
-|b|<sub>|3|</sub> = A(|b|<sub>|1|</sub>, |b|<sub>|2|</sub>, |p|) &divide; |A|<sub>polygon</sub>
+|b|<sub>|1|</sub> = A(|p|, |v|<sub>|2|</sub>, |v|<sub>|3|</sub>) &divide; |A|<sub>polygon</sub>
+|b|<sub>|2|</sub> = A(|v|<sub>|1|</sub>, |p|, |v|<sub>|3|</sub>) &divide; |A|<sub>polygon</sub>
+|b|<sub>|3|</sub> = A(|v|<sub>|1|</sub>, |v|<sub>|2|</sub>, |p|) &divide; |A|<sub>polygon</sub>
 
 Where A(list of points) is the area of the polygon with the given set of vertices.
 
